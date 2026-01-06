@@ -1,0 +1,65 @@
+// Use DBML to define your database structure
+// Docs: https://dbml.dbdiagram.io/docs
+
+Table roles {
+  id varchar [primary key]
+  role varchar [unique, not null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table users {
+  id varchar [primary key]
+  name varchar
+  userName varchar [unique, not null]
+  email varchar [unique, not null]
+  password varchar
+  role_id varchar [not null]
+  isDeleted boolean
+  deletedAt timestamp
+  deletedBy varchar
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table posts {
+  id varchar [primary key]
+  title varchar
+  content text
+  createdBy varchar [not null]
+  isDeleted boolean
+  deletedAt timestamp
+  deletedBy varchar
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table comments {
+  id varchar [primary key]
+  comment text
+  postId varchar [not null]
+  commentedBy varchar [not null]
+  isDeleted boolean
+  deletedAt timestamp
+  deletedBy varchar
+  created_at timestamp
+  updated_at timestamp
+}
+
+/* =======================
+   Relationships
+   ======================= */
+
+Ref: users.role_id > roles.id        // many users → one role
+
+Ref: posts.createdBy > users.id      // many posts → one user
+
+Ref: comments.postId > posts.id      // many comments → one post
+
+Ref: comments.commentedBy > users.id // many comments → one user
+
+Ref: users.deletedBy > users.id      // soft delete tracking
+
+Ref: posts.deletedBy > users.id
+
+Ref: comments.deletedBy > users.id

@@ -1,0 +1,4 @@
+PORT=8080
+MONGO_URI=mongodb+srv://swastisunder:mb.704133+@postloop.bnd6k8m.mongodb.net/
+JWT_SECRET=373b1f742d101da1c1d03fed764dc61c5edeedee921099af8857eb9d4d3db9a447dc55ab4652ec1b70a31bfe85ec660f57e6d1eb5aaf70aac89c1717ca27900d
+JWT_EXPIRES_IN=7d
