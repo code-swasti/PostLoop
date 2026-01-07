@@ -13,6 +13,16 @@ export default function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (!name || !userName || !email || !password) {
+      alert("All fields are required");
+      return;
+    }
+
+    if (!email.includes("@")) {
+      alert("Enter a valid email");
+      return;
+    }
+
     try {
       await api.post("/auth/register", { name, userName, email, password });
       navigate("/login");

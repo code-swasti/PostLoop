@@ -1,13 +1,26 @@
 import { useContext } from "react";
-import { AuthContext } from "../context/AuthContext.jsx";
+import { AuthContext } from "../context/AuthContext";
 
-export default function Dashboard() {
-  const { user, logout } = useContext(AuthContext);
+const Dashboard = () => {
+  const { user } = useContext(AuthContext);
 
   return (
-    <>
-      <h1>Welcome {user?.name}</h1>
-      <button onClick={logout}>Logout</button>
-    </>
+    <div>
+      <h1>Dashboard</h1>
+
+      <p>
+        <strong>Name:</strong> {user.name}
+      </p>
+
+      <p>
+        <strong>Email:</strong> {user.email}
+      </p>
+
+      <p>
+        <strong>Role:</strong> {user.role}
+      </p>
+    </div>
   );
-}
+};
+
+export default Dashboard;

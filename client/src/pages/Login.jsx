@@ -12,6 +12,11 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (!identifier || !password) {
+      alert("All fields are required");
+      return;
+    }
+
     try {
       const res = await api.post("/auth/login", {
         identifier,
